@@ -1,0 +1,7 @@
+{
+  "name": "late-excuse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Writes one excuse for being late to /output/entry.txt."
+}
