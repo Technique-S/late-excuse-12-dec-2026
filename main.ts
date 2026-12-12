@@ -8,6 +8,18 @@ if (!text || text.length > 120) {
   console.error("line out of range: " + text.length);
   process.exit(1);
 }
+if (/\n/.test(text)) {
+  console.error("line must be one line");
+  process.exit(1);
+}
+if (!/sorry|late/i.test(text)) {
+  console.error("line should read as an excuse");
+  process.exit(1);
+}
+if (!/[.!?]$/.test(text)) {
+  console.error("line should land with a full stop");
+  process.exit(1);
+}
 
 mkdirSync(out, { recursive: true });
 writeFileSync(out + "/entry.txt", text + "\n");
